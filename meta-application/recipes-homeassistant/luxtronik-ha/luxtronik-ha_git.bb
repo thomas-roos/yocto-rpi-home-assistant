@@ -4,7 +4,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=981dccb80ca2fa60d06c6b6ccc8ef8c3"
 
 SRC_URI = "git://github.com/BenPru/luxtronik.git;protocol=https;branch=main"
-SRCREV = "79a2364a95f00d0cd23d7509c197f7079db3ebcb"
+SRCREV = "664aaefa116806554609bcd1ed09e88a2c960615"
 
 inherit allarch
 
@@ -15,7 +15,8 @@ do_install() {
 
 FILES:${PN} += "${localstatedir}/lib/homeassistant/custom_components/luxtronik2"
 
-# manifest.json requirements: luxtronik==0.3.14, getmac~=0.9.5, packaging>=26.2
+# manifest.json requirements (2026.11.18): luxtronik==0.3.14, getmac~=0.9.5
+# packaging is no longer listed but still imported (packaging.version).
 # (getmac and packaging are already provided by meta-homeassistant / oe-core)
 RDEPENDS:${PN} += "python3-luxtronik python3-getmac python3-packaging"
 
