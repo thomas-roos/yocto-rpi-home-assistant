@@ -124,6 +124,15 @@ if [ -n "$(ls -A ${IMAGE_ROOTFS}/var/lib/tailscale 2>/dev/null)" ]; then
     mv -f ${IMAGE_ROOTFS}/var/lib/tailscale/* ${IMAGE_ROOTFS}/data/var/lib/tailscale
 fi
 
+# SSH host keys: keep them on /data, so a RAUC update doesn't give the device
+# new keys (and every client a host-key-changed warning). sshdgenkeys.service
+# (sshd_check_keys) creates whatever HostKey sshd_config names and is missing,
+# so pointing HostKey at /data is enough; it has to wait for /data, though.
+install -d -m 0700 ${IMAGE_ROOTFS}/data/etc/ssh
+sed -i -e 's|^HostKey /etc/ssh/|HostKey /data/etc/ssh/|' ${IMAGE_ROOTFS}${sysconfdir}/ssh/sshd_config
+install -d ${IMAGE_ROOTFS}${systemd_system_unitdir}/sshdgenkeys.service.d
+printf '[Unit]\nRequiresMountsFor=/data\n' > ${IMAGE_ROOTFS}${systemd_system_unitdir}/sshdgenkeys.service.d/data.conf
+
 # decided to do here instead of a bbappend of wpa:supplicant
 # install -d ${IMAGE_ROOTFS}/${sysconfdir}/systemd/system/multi-user.target.wants/
 # ln -sf /${libdir}/systemd/system/wpa_supplicant@.service ${IMAGE_ROOTFS}/${sysconfdir}/systemd/system/multi-user.target.wants/wpa_supplicant@wlan0.service
