@@ -259,10 +259,15 @@ IMAGE_INSTALL:append = " mosquitto mosquitto-clients"
 # the mosquitto broker above under topic prefix "smartmeter"
 IMAGE_INSTALL:append = " sml2mqtt"
 
-# Home Assistant's built-in ollama (local LLM), miele, and reolink
-# integrations need these pip requirements, which aren't in any layer
-# as a recipe yet
-IMAGE_INSTALL:append = " python3-ollama python3-pymiele python3-reolink-aio"
+# Home Assistant's built-in miele and reolink integrations need these pip
+# requirements, which aren't in any layer as a recipe yet
+IMAGE_INSTALL:append = " python3-pymiele python3-reolink-aio"
+
+# Home Assistant's built-in llama.cpp integration (domain llama_cpp, since
+# 2026.11): the Assist agent for the llama-server on mother (192.168.0.22),
+# which replaced Ollama there. It talks to the OpenAI-compatible API
+# (base URL http://192.168.0.22:11434/v1); meta-homeassistant packages it.
+IMAGE_INSTALL:append = " python3-homeassistant-llama-cpp"
 
 # Tailscale, for reaching Home Assistant from outside the LAN without port
 # forwarding. NOTE the HA "tailscale" integration is NOT this - that one only
