@@ -10,7 +10,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "0f33b68cbabab26c9ed1585e3ee109689d206812"
+                "rev": "c9f37a2d467df53a82ca15f79e915b18291cd6fb"
             },
             "path": "bitbake"
         },
@@ -22,7 +22,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "5ffd9e055469165d486048cd1f505058dbc35b63"
+                "rev": "5247d0d8862c3402ac061fede5844da4d5c4be4c"
             },
             "path": "openembedded-core"
         },
@@ -33,8 +33,8 @@
                         "uri": "https://git.yoctoproject.org/meta-yocto"
                     }
                 },
-                "branch": "master",
-                "rev": "dd6c2950bb507f8c311bd82410a032ed6eb38063"
+                "branch": "blacksail",
+                "rev": "d0119aa2eb77b985fcd33ac527d5c0287eb68e58"
             },
             "path": "meta-yocto"
         },
@@ -42,11 +42,11 @@
             "git-remote": {
                 "remotes": {
                     "origin": {
-                        "uri": "https://git.openembedded.org/meta-openembedded"
+                        "uri": "https://github.com/openembedded/meta-openembedded.git"
                     }
                 },
-                "branch": "master-next",
-                "rev": "6211a7b01bc2f74fe47f245c66fcf0109204c8b8"
+                "branch": "master",
+                "rev": "fb1edf3e8b31dc5746b254dabc2a198282b6f25c"
             },
             "path": "meta-openembedded"
         },
@@ -94,7 +94,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "d8c9b71c3ee113f70303ce6467f62779d16575f3"
+                "rev": "f8016d036ee460aa2c0fb3a3f5e4552e65b3a401"
             },
             "path": "meta-python-ai"
         },
@@ -106,7 +106,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "b2a619d8170a50d12dee0c1f4e119b71be2f3cbc"
+                "rev": "89b00d096a432000766729cd721ae647af500112"
             },
             "path": "meta-virtualization"
         },
@@ -141,8 +141,8 @@
                         "uri": "https://github.com/meta-homeassistant/meta-homeassistant.git"
                     }
                 },
-                "branch": "blacksail",
-                "rev": "006b741ec3535340b90f9f719f0c2fc75145b98a"
+                "branch": "blacksail-next",
+                "rev": "f612f63993f32ef790a961d98b61ecc06edb45ea"
             },
             "path": "meta-homeassistant"
         }
