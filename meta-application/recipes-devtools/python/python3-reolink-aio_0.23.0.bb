@@ -7,7 +7,7 @@ inherit pypi setuptools3
 
 PYPI_PACKAGE = "reolink_aio"
 
-SRC_URI[sha256sum] = "08850191e7de268692346d52d411dd17c1d69bd9a171410fbcef7e95acafbb89"
+SRC_URI[sha256sum] = "445de479f8b9f5307efba7a0a3217a9339950a88811321a812144015ef1936c2"
 
 RDEPENDS:${PN} += "\
     python3-aiohttp \

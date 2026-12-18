@@ -4,7 +4,7 @@ SECTION = "homeassistant/python"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=38f6332a1e1c2c3eca4cedff90e12291"
 
-SRC_URI[sha256sum] = "2eec58ddad8175bfddb9ee52b3b33d3e5df5e1c0cb25f37951a210b141d31623"
+SRC_URI[sha256sum] = "ae5f14a64edf58da376fc844e12c127c6493287ac2ee2dbda024ae00f6229d49"
 
 inherit pypi python_pep517
 inherit python_setuptools_build_meta
