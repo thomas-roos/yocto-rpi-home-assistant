@@ -205,6 +205,8 @@ ROOTFS_POSTPROCESS_COMMAND += "disable_systemd_services; enable_systemd_services
 
 ### homeassistant ###
 IMAGE_INSTALL:append = " python3-homeassistant python3-homeassistant-frontend"
+# uv and pip must never install PyPI wheels into the Home Assistant venv
+IMAGE_INSTALL:append = " python-offline-config"
 IMAGE_INSTALL:append = " python3-xknx python3-xknxproject python3-pyzipper knx-frontend python3-striprtf python3-pycryptodomex python3-knx-telegram-store"
 
 # smlight also needs bleak-smlight and, for its infrared platform,

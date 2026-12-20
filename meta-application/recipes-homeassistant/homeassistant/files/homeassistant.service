@@ -5,6 +5,7 @@ After=network.target
 [Service]
 Type=simple
 User=@HOMEASSISTANT_USER@
+Environment=UV_OFFLINE=1 PIP_NO_INDEX=1
 ExecStart=@HOMEASSISTANT_VENV@/bin/python3 -m homeassistant --skip-pip -c "@HOMEASSISTANT_CONFIG_DIR@"
 Restart=on-failure
 CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
