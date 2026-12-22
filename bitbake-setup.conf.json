@@ -70,7 +70,7 @@
                     }
                 },
                 "branch": "bitbake-booleans",
-                "rev": "9114fa656ebc26895dbf3efda92f7dc571179540"
+                "rev": "81f365bf1b108e786a3e281e7fc53375f8f12638"
             },
             "path": "meta-rauc-community"
         },
@@ -94,7 +94,7 @@
                     }
                 },
                 "branch": "ha-2026.12",
-                "rev": "129d653f16b8740142e324edd718106456083199"
+                "rev": "36aae97c6b148900b1464e73c318259dd35b7f71"
             },
             "path": "meta-python-ai"
         },
@@ -142,7 +142,7 @@
                     }
                 },
                 "branch": "ha-2026.12.3-master",
-                "rev": "8dc102297fca8a635636da32aede25754b73f1fc"
+                "rev": "108741d07b28c7be27228e7f13fc45d7888a9b6f"
             },
             "path": "meta-homeassistant"
         }
