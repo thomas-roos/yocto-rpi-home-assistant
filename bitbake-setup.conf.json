@@ -45,8 +45,8 @@
                         "uri": "https://github.com/thomas-roos/meta-openembedded.git"
                     }
                 },
-                "branch": "ha-2026.12",
-                "rev": "36a38dc3962de4cbde2e738dbdf319789002e92e"
+                "branch": "ha-2026.12-v2",
+                "rev": "a1f9f688c66e6a36a70144fa8ad31b8125d5c317"
             },
             "path": "meta-openembedded"
         },
@@ -142,7 +142,7 @@
                     }
                 },
                 "branch": "ha-2026.12.3-master",
-                "rev": "1995494a2576a0a5fc5ce7fce5e19767dd5e82cb"
+                "rev": "bdd9b5995275fce836effe043fb12566df955346"
             },
             "path": "meta-homeassistant"
         }
