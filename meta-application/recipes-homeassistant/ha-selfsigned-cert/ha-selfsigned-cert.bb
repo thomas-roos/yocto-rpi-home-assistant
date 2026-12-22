@@ -12,6 +12,8 @@ SRC_URI = "\
     file://ha-selfsigned-cert.service \
 "
 
+S = "${UNPACKDIR}"
+
 inherit allarch
 
 # Deliberately NOT using inherit systemd / SYSTEMD_SERVICE. That enables a unit by

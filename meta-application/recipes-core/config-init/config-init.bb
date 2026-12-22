@@ -9,6 +9,8 @@ SRC_URI = "\
     file://systemd-networkd-wait-online.service.d-override.conf \
 "
 
+S = "${UNPACKDIR}"
+
 FILES:${PN} += "\
     ${systemd_unitdir}/system/config-init.service \
     ${sysconfdir}/systemd/network/wlan.network \

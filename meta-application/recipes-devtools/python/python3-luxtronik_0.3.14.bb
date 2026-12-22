@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/bouni/python-luxtronik"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENCE.md;md5=91897ed5245fb6efcffdd0a9e21b8c4b"
 
-inherit pypi setuptools3
+inherit pypi python_setuptools_build_meta
 
 PYPI_PACKAGE = "luxtronik"
 

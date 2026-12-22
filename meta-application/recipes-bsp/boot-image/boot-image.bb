@@ -6,10 +6,10 @@ LICENSE = "MIT"
 
 inherit nopackages deploy
 
-do_fetch[noexec] = "True"
-do_patch[noexec] = "True"
-do_compile[noexec] = "True"
-do_install[noexec] = "True"
+do_fetch[noexec] = True
+do_patch[noexec] = True
+do_compile[noexec] = True
+do_install[noexec] = True
 deltask do_populate_sysroot
 
 do_deploy[depends] += "\
