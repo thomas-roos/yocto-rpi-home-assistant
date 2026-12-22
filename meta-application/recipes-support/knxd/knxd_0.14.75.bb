@@ -1,6 +1,6 @@
 SUMMARY = "KNXD extends the IP-reach of the KNX bus and supports multiple concurrent clients"
 SECTION = "base"
-LICENSE = "GPLv3"
+LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=8264535c0c4e9c6c335635c4026a8022"
 
 SRC_URI = "git://github.com/knxd/knxd.git;protocol=https;branch=main \

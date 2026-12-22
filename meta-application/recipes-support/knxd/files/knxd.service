@@ -1,6 +1,8 @@
 [Unit]
 Description=KNX Daemon
-After=network.target
+# The router needs an address, without it knxd exits.
+Wants=network-online.target
+After=network-online.target
 
 [Service]
 ExecStart=/usr/bin/knxd /etc/knxd/knxd.conf
