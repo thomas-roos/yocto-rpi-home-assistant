@@ -1,6 +1,6 @@
 {
     "version": "1.0",
-    "description": "Meta-doorphone SIP doorphone for Raspberry Pi 64",
+    "description": "Home Assistant for Raspberry Pi 64",
     "sources": {
         "bitbake": {
             "git-remote": {
@@ -10,7 +10,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "c9f37a2d467df53a82ca15f79e915b18291cd6fb"
+                "rev": "0dd44b5d62e9a820eb0a672c85a65777b5dcca28"
             },
             "path": "bitbake"
         },
@@ -22,7 +22,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "5247d0d8862c3402ac061fede5844da4d5c4be4c"
+                "rev": "2351ed5c6d4cfc44f3501a3613f99a195bc13ebe"
             },
             "path": "openembedded-core"
         },
@@ -33,8 +33,8 @@
                         "uri": "https://git.yoctoproject.org/meta-yocto"
                     }
                 },
-                "branch": "blacksail",
-                "rev": "d0119aa2eb77b985fcd33ac527d5c0287eb68e58"
+                "branch": "master",
+                "rev": "723daa0e4d7d71ab5125bddccc710998bf04f8e2"
             },
             "path": "meta-yocto"
         },
@@ -42,11 +42,11 @@
             "git-remote": {
                 "remotes": {
                     "origin": {
-                        "uri": "https://github.com/openembedded/meta-openembedded.git"
+                        "uri": "https://github.com/thomas-roos/meta-openembedded.git"
                     }
                 },
-                "branch": "master",
-                "rev": "fb1edf3e8b31dc5746b254dabc2a198282b6f25c"
+                "branch": "ha-2026.12",
+                "rev": "4997a150f602b2b603036476d0c77f0095a47ced"
             },
             "path": "meta-openembedded"
         },
@@ -58,7 +58,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "81a0380af9c3f5db2bab15e3e3b7068e9193d1ec"
+                "rev": "592e835d546415ebd64b07a15ca8195948e2195e"
             },
             "path": "meta-rauc"
         },
@@ -66,11 +66,11 @@
             "git-remote": {
                 "remotes": {
                     "origin": {
-                        "uri": "https://github.com/rauc/meta-rauc-community"
+                        "uri": "https://github.com/thomas-roos/meta-rauc-community.git"
                     }
                 },
-                "branch": "master",
-                "rev": "4d666ae4956f1cfacbd1a844f2e1794cb7784e2a"
+                "branch": "bitbake-booleans",
+                "rev": "9114fa656ebc26895dbf3efda92f7dc571179540"
             },
             "path": "meta-rauc-community"
         },
@@ -82,7 +82,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "96d0b6dadfb8773d23356b1211936536a526dd07"
+                "rev": "b894eccf565706020e0b6027581881ae282ddb1a"
             },
             "path": "meta-raspberrypi"
         },
@@ -90,11 +90,11 @@
             "git-remote": {
                 "remotes": {
                     "origin": {
-                        "uri": "https://github.com/zboszor/meta-python-ai.git"
+                        "uri": "https://github.com/thomas-roos/meta-python-ai.git"
                     }
                 },
-                "branch": "master",
-                "rev": "f8016d036ee460aa2c0fb3a3f5e4552e65b3a401"
+                "branch": "ha-2026.12",
+                "rev": "129d653f16b8740142e324edd718106456083199"
             },
             "path": "meta-python-ai"
         },
@@ -106,7 +106,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "89b00d096a432000766729cd721ae647af500112"
+                "rev": "7195b76ca5420c47bbeed5b99174c58c5951a0e2"
             },
             "path": "meta-virtualization"
         },
@@ -118,7 +118,7 @@
                     }
                 },
                 "branch": "master",
-                "rev": "8a5361097fb775f4626a21138271e3564202c9d2"
+                "rev": "e4067535344cb35bbdec55432d6ce5638faeb82c"
             },
             "path": "meta-sca"
         },
@@ -130,7 +130,7 @@
                     }
                 },
                 "branch": "main",
-                "rev": "04e76d4be7e9e1cbf3958592d18b2cbf2e15d90e"
+                "rev": "0f9dd459d7308f8c204a679d33c35fca9d5fd31c"
             },
             "path": "meta-clang-revival"
         },
@@ -138,11 +138,11 @@
             "git-remote": {
                 "remotes": {
                     "origin": {
-                        "uri": "https://github.com/meta-homeassistant/meta-homeassistant.git"
+                        "uri": "https://github.com/thomas-roos/meta-homeassistant.git"
                     }
                 },
-                "branch": "blacksail-next",
-                "rev": "f612f63993f32ef790a961d98b61ecc06edb45ea"
+                "branch": "ha-2026.12.3-master",
+                "rev": "8dc102297fca8a635636da32aede25754b73f1fc"
             },
             "path": "meta-homeassistant"
         }
@@ -171,8 +171,8 @@
                     "meta-application"
                 ],
                 "oe-fragments": [
-                    "core/yocto/sstate-mirror-cdn",
-                    "application/ha"
+                    "oe-core/yocto/sstate-mirror-cdn",
+                    "meta-application/ha"
                 ],
                 "oe-fragments-one-of": {
                     "distro": {

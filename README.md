@@ -173,7 +173,7 @@ reload and the next 20-minute coordinator run, and the price sensor blipping
 Note the price sensor itself was never really broken - it kept serving values -
 so the visible damage was limited to the monthly sensors and log noise.
 
-Because `/usr/lib/python3.14/site-packages` lives on the RAUC rootfs slot and
+Because `/usr/lib/python3.15/site-packages` lives on the RAUC rootfs slot and
 not on `/data`, a core patch like this is *not* subject to the `/data` caveat
 above: it arrives with the next rootfs update and needs no manual seeding. It
 does mean the reverse, though - hand-copying the patched `.py` files onto a
