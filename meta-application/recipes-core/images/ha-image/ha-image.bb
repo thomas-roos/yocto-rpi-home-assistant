@@ -69,6 +69,7 @@ LABEL=data     /data     ext4    x-systemd.growfs        0       0
 /data/var/lib/homeassistant            /var/lib/homeassistant            none    bind            0       0
 /data/var/lib/asterisk            /var/lib/asterisk            none    bind            0       0
 /data/var/lib/tailscale            /var/lib/tailscale            none    bind            0       0
+/data/var/lib/systemd/timesync            /var/lib/systemd/timesync            none    bind,nofail            0       0
 EOF
 
 install -d -m 0755 ${IMAGE_ROOTFS}/data
@@ -123,6 +124,12 @@ install -d -m 0700 ${IMAGE_ROOTFS}/data/var/lib/tailscale
 if [ -n "$(ls -A ${IMAGE_ROOTFS}/var/lib/tailscale 2>/dev/null)" ]; then
     mv -f ${IMAGE_ROOTFS}/var/lib/tailscale/* ${IMAGE_ROOTFS}/data/var/lib/tailscale
 fi
+
+# There is no battery backed clock. systemd-timesyncd saves the time here and
+# restores it at boot, keep it over a RAUC update. Otherwise the clock is at the
+# build date until NTP answers, and certificate checks fail.
+install -d ${IMAGE_ROOTFS}/data/var/lib/systemd/timesync
+install -d ${IMAGE_ROOTFS}/var/lib/systemd/timesync
 
 # SSH host keys: keep them on /data, so a RAUC update doesn't give the device
 # new keys (and every client a host-key-changed warning). sshdgenkeys.service
