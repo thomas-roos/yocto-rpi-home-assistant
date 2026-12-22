@@ -45,8 +45,8 @@ COPY_LIC_DIRS = "1"
 # fstab should be equal to sdimage-ha_partition.wks.in file,
 # for rauc bundle generation wic file is not used!
 ROOTFS_POSTPROCESS_COMMAND = "rootfs_user_fstab_common"
-ROOTFS_POSTPROCESS_COMMAND:append:rpi = " ; rootfs_user_fstab_rpi"
-ROOTFS_POSTPROCESS_COMMAND:append:qemux86-64 = " ; rootfs_user_fstab_qemu"
+ROOTFS_POSTPROCESS_COMMAND:append:rpi = " rootfs_user_fstab_rpi"
+ROOTFS_POSTPROCESS_COMMAND:append:qemux86-64 = " rootfs_user_fstab_qemu"
 
 rootfs_user_fstab_common () {
 
@@ -201,17 +201,19 @@ enable_systemd_services () {
 	fi
 }
 
-ROOTFS_POSTPROCESS_COMMAND += "disable_systemd_services; enable_systemd_services;"
+ROOTFS_POSTPROCESS_COMMAND += "disable_systemd_services enable_systemd_services"
 
 ### homeassistant ###
 IMAGE_INSTALL:append = " python3-homeassistant python3-homeassistant-frontend"
 # uv and pip must never install PyPI wheels into the Home Assistant venv
 IMAGE_INSTALL:append = " python-offline-config"
-IMAGE_INSTALL:append = " python3-xknx python3-xknxproject python3-pyzipper knx-frontend python3-striprtf python3-pycryptodomex python3-knx-telegram-store"
-
-# smlight also needs bleak-smlight and, for its infrared platform,
-# infrared-protocols (meta-homeassistant does not package smlight).
-IMAGE_INSTALL:append = " python3-pysmlight python3-bleak-smlight python3-infrared-protocols"
+IMAGE_INSTALL:append = " \
+    python3-homeassistant-knx \
+    python3-homeassistant-miele \
+    python3-homeassistant-reolink \
+    python3-homeassistant-roborock \
+    python3-homeassistant-smlight \
+"
 
 IMAGE_INSTALL:append = " sax-battery-ha"
 
@@ -246,8 +248,6 @@ IMAGE_INSTALL:append = " \
 # requirement.
 IMAGE_INSTALL:append = " python3-wakeonlan"
 
-IMAGE_INSTALL:append = " python3-roborock"
-
 ### additional ###
 IMAGE_INSTALL:append = " asterisk"
 
@@ -269,10 +269,6 @@ IMAGE_INSTALL:append = " mosquitto mosquitto-clients"
 # SML smart meter (D0/IR reader on /dev/ttyUSB0) to MQTT bridge, publishes to
 # the mosquitto broker above under topic prefix "smartmeter"
 IMAGE_INSTALL:append = " sml2mqtt"
-
-# Home Assistant's built-in miele and reolink integrations need these pip
-# requirements, which aren't in any layer as a recipe yet
-IMAGE_INSTALL:append = " python3-pymiele python3-reolink-aio"
 
 # Home Assistant's built-in llama.cpp integration (domain llama_cpp, since
 # 2026.11): the Assist agent for the llama-server on mother (192.168.0.22),
