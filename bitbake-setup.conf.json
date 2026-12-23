@@ -94,7 +94,7 @@
                     }
                 },
                 "branch": "ha-2026.12",
-                "rev": "69b9832aa51bf2fe0a01522155b73dedd0264f42"
+                "rev": "9017e3c41f8ca9d5e648f73542bf0209663d2882"
             },
             "path": "meta-python-ai"
         },
@@ -142,7 +142,7 @@
                     }
                 },
                 "branch": "ha-2026.12.3-master",
-                "rev": "bdd9b5995275fce836effe043fb12566df955346"
+                "rev": "e03123b8667b5159a7765181d978cf05f0d6c451"
             },
             "path": "meta-homeassistant"
         }
