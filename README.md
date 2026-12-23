@@ -410,10 +410,15 @@ Done since this list was written:
 - **Miele** - config entry `miele` ("Home Assistant Cloud") is set up with 49
   entities across two devices, *Washing machine* and *Tumble dryer*. Only the
   dishwasher is still missing (kept in the open list above).
-- **Zigbee** - the SLZB-06 (CC2652) coordinator plus 7 paired devices are live:
-  Briefkasten and Paketbox (MS01), the Waschmaschine and Spülmaschine water
-  sensors (`lumi.sensor_wleak.aq1`), OG Wohnen Schattenfuge (511.040), and two
-  WG001-Z01 range extenders. It is no longer contributing zero entities.
+- **Zigbee** - the SLZB-06 (CC2652) coordinator plus 11 paired devices are live
+  (as of 2026-12-23): Briefkasten and Paketbox (MS01), the Waschmaschine and
+  Spülmaschine water sensors (`lumi.sensor_wleak.aq1`), the Heizraum water sensor
+  (SNZB-05P), OG Wohnen Schattenfuge (511.040), two WG001-Z01 range extenders, and
+  three plugs for the Christmas lights: OG Küche (innr SP 120), OG Flur (OSRAM
+  Plug 01) and OG Wohnen (AduroSmart Eria BDP3001). The BDP3001 is a dimmer plug,
+  so it is `light.og_wohnen_weihnachtsbeleuchtung` rather than a `switch`; the
+  `Weihnachtsbeleuchtung` automation always turns it on at 100 %. To pair it, hold
+  its button for about 2 s.
 - **Tailscale** - the device is up on the tailnet as `ha` (100.109.31.12).
 
 ## Building with bitbake-setup
